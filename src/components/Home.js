@@ -71,6 +71,17 @@ function Home() {
       value:
         "Happy Holi from Roshni Opticals! 🎉🌈 May your life be filled with vibrant colors and joyous moments. Have a wonderful and safe celebration!",
     },
+    {
+      title: "A Friendly Reminder",
+      value: `👓 A Friendly Reminder from Roshni Opticals! 👁️
+
+Dear Customer, It's time to check your vision again! 😊 One year has passed since your last eye test. Visit us for your vision care.
+
+📍 IIM Road, Lucknow
+📞 9616917142
+
+❤️ See Better, Live Better — Roshni Opticals!`,
+    },
   ];
 
   const sendWhatsappMessage = (number, name) => {
@@ -84,7 +95,7 @@ function Home() {
     if (whatsappMessage.trim()) {
       let number = userNumber.replace(/[^\w\s]/gi, "").replace(/ /g, "");
       let url = `https://web.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(
-        whatsappMessage
+        whatsappMessage,
       )}&app_absent=${0}`;
       window.open(url, "_blank");
       setModalShow(false);
@@ -103,7 +114,7 @@ function Home() {
           headers: {
             Authorization: token,
           },
-        }
+        },
       );
       setuserdata(resdata?.data?.data || []);
       setTotalPages(resdata?.data?.totalPages || 1);
@@ -127,7 +138,7 @@ function Home() {
           headers: {
             Authorization: token,
           },
-        }
+        },
       );
       setBirthdata(res?.data || []);
     } catch (error) {
@@ -411,7 +422,7 @@ function Home() {
                                 onClick={() =>
                                   sendWhatsappMessage(
                                     element?.number,
-                                    element?.name
+                                    element?.name,
                                   )
                                 }
                                 title="Send WhatsApp"
@@ -423,11 +434,11 @@ function Home() {
                                 userId={element._id}
                                 onDelete={(deletedUserId) => {
                                   const updatedData = getusedata.filter(
-                                    (user) => user._id !== deletedUserId
+                                    (user) => user._id !== deletedUserId,
                                   );
                                   setuserdata(updatedData);
                                   antMessage.success(
-                                    "Customer deleted successfully"
+                                    "Customer deleted successfully",
                                   );
                                 }}
                                 className="btn-action delete"
@@ -554,7 +565,9 @@ function Home() {
           display: flex;
           flex-direction: column;
           gap: 10px;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
         }
 
         .birthday-card:hover {
